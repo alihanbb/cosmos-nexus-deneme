@@ -14,4 +14,12 @@ public sealed class IndirimKuponuTests
     [Fact, Trait("AC", "AC-2")]
     public void Suresi_gecince_reddedilir() =>
         Assert.Throws<InvalidOperationException>(() => _kupon.Uygula(100m, SonGun.AddDays(1)));
+
+    [Fact, Trait("AC", "AC-3")]
+    public void Ikinci_kez_kullanilamaz()
+    {
+        _kupon.Uygula(100m, SonGun);
+
+        Assert.Throws<InvalidOperationException>(() => _kupon.Uygula(50m, SonGun));
+    }
 }
