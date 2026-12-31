@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Kupon/Kupon.csproj" />
+  <Project Path="Kupon.Tests/Kupon.Tests.csproj" />
+</Solution>
