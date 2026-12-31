@@ -4,7 +4,7 @@ namespace Kupon;
 public sealed class IndirimKuponu(DateOnly sonGun, int yuzde)
 {
     /// <summary>Kupon son gününde de geçerlidir.</summary>
-    public bool GecerliMi(DateOnly bugun) => bugun <= sonGun;
+    public bool GecerliMi(DateOnly bugun) => bugun < sonGun;
 
     /// <exception cref="InvalidOperationException">Kuponun süresi geçmiş.</exception>
     public decimal Uygula(decimal tutar, DateOnly bugun) => GecerliMi(bugun)
